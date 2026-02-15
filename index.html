@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Career Explorer</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 0;
+            background: linear-gradient(-45deg, #4facfe, #00f2fe, #43e97b, #38f9d7);
+            background-size: 400% 400%;
+            animation: gradientMove 15s ease infinite;
+            min-height: 100vh;
+        }
+
+        @keyframes gradientMove {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        header {
+            background: #2c3e50;
+            color: white;
+            padding: 20px;
+            text-align: center;
+        }
+
+        .controls {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 10px;
+            margin: 20px;
+            position: relative;
+        }
+
+        input, select, button {
+            padding: 10px;
+            margin: 5px;
+            border-radius: 5px;
+            border: 1px solid #ccc;
+        }
+
+        button {
+            background: #667eea;
+            color: white;
+            border: none;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background: #5a67d8;
+        }
+
+        #jobList {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 15px;
+            padding: 20px;
+        }
+
+        .job-card {
+            background: rgba(255, 255, 255, 0.95);
+            padding: 15px;
+            border-radius: 10px;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+            transition: transform 0.2s;
+        }
+
+        .job-card:hover {
+            transform: scale(1.03);
+        }
+
+        h3 {
+            margin-top: 0;
+            color: #2c3e50;
+        }
+
+        .match {
+            font-weight: bold;
+            color: #e67e22;
+        }
+
+        footer {
+            text-align: center;
+            padding: 15px;
+            background: #2c3e50;
+            color: white;
+            margin-top: 20px;
+        }
+
+        .autocomplete-items {
+            position: absolute;
+            border: 1px solid #d4d4d4;
+            background-color: #fff;
+            z-index: 99;
+            max-height: 150px;
+            overflow-y: auto;
+            width: 200px;
+        }
+
+        .autocomplete-items div {
+            padding: 10px;
+            cursor: pointer;
+        }
+
+        .autocomplete-items div:hover {
+            background-color: #e9e9e9;
+        }
+
+        @media(max-width:600px){
+            .controls {
+                flex-direction: column;
+                align-items: center;
+            }
+            input, select, button {
+                width: 90%;
+            }
+        }
+    </style>
+</head>
+<body>
+
+<header>
+    <h1>Career Explorer</h1>
+    <p>Find Your Best Job from 50+ Careers 🚀</p>
+</header>
+
+<div class="controls">
+    <input type="text" id="searchInput" onkeyup="searchJobs()" placeholder="Search jobs...">
+    <select id="categoryFilter" onchange="filterCategory()">
+        <option>All</option>
+        <option>Technology</option>
+        <option>Medical</option>
+        <option>Engineering</option>
+        <option>Education</option>
+        <option>Law</option>
+        <option>Finance</option>
+        <option>Business</option>
+        <option>Aviation</option>
+        <option>Hospitality</option>
+        <option>Creative</option>
+    </select>
+    <select id="educationLevel">
+        <option value="">Select Education</option>
+        <option value="Class 1-5">Class 1-5</option>
+        <option value="Class 6-8">Class 6-8</option>
+        <option value="Class 9-10">Class 9-10</option>
+        <option value="High School">High School</option>
+        <option value="Undergraduate">Undergraduate</option>
+        <option value="Postgraduate">Postgraduate</option>
+    </select>
+    <input type="text" id="hobbiesInput" placeholder="Enter your hobbies, comma separated">
+    <input type="text" id="skillsInput" placeholder="Enter your skills, comma separated">
+    <input type="text" id="stateInput" placeholder="Enter your state">
+    <input type="text" id="languageInput" placeholder="Enter your language">
+    <button onclick="recommendJob()">Get Recommended Jobs</button>
+</div>
+
+<div id="jobList"></div>
+
+<footer>
+    © 2026 Career Explorer | Designed by You 💻
+</footer>
+
+<script src="script.js"></script>
+</body>
+</html>
